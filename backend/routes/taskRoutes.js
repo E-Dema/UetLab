@@ -1,20 +1,12 @@
 const express = require('express');
 const router = express.Router();
 
-router.get('/', (req, res) => {
-	res.status(200).json({ message: 'Get All Tasks' });
-});
+const { getTasks, setTask, updateTask, deleteTask } = require('../controllers/taskController');
 
-    router.post("/", (req, res) => {
-        res.status(200).json({ message: "Create a Task" });
-    });
+router.get('/', getTasks);
+router.post('/', setTask);
+router.put('/:id', updateTask);
+router.delete('/:id', deleteTask);
 
-    router.put("/:id", (req, res) => {
-        res.status(200).json({ message: `Update Task with ID ${req.params.id}` });
-    });
-
-    router.delete("/:id", (req, res) => {
-        res.status(200).json({ message: `Delete Task with ID ${req.params.id}` });
-    });
 
 module.exports = router;
